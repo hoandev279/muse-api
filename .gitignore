@@ -1,0 +1,54 @@
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local secrets and authenticated browser state
+config.toml
+sync_account.json
+sessions/
+# Máy worker: danh sách máy đã duyệt (máy chủ), mã + khoá máy và dữ liệu (máy worker)
+workers.json
+workers.broken.json
+worker_identity.json
+worker.toml
+worker_data/
+# Pool proxy của backend "files" (có user/pass proxy)
+proxies.json
+*.account_state.sqlite3
+
+# User assets, generated media, and runtime history
+asset_library/
+output/
+job_history.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.part
+
+# Logs, coverage, and build output
+*.log
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Tài khoản đăng nhập giao diện (backend "files")
+ui_users.json
+ui_users.tmp
+
+# Giao diện React: cài bằng npm install, build ra web/dist
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo

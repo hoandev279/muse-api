@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "muse-ui",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["run_ui.py"],
+      "port": 8331,
+      "url": "http://127.0.0.1:8331"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Muse Session Exporter</h1>
+      <span id="origin" class="muted">dang doc tab...</span>
+    </header>
+
+    <section class="card">
+      <h2>1. Session</h2>
+      <div class="row">
+        <span class="label">Account</span>
+        <span id="account" class="value">chua phat hien</span>
+      </div>
+      <div class="row">
+        <span class="label">Cookie</span>
+        <span id="cookieCount" class="value">-</span>
+      </div>
+      <button id="btnExport" class="primary">Export session (.zip cho app)</button>
+    </section>
+
+    <section class="card">
+      <h2>2. Phan tich request</h2>
+      <div class="row">
+        <span class="label">Bat request</span>
+        <input type="checkbox" id="captureToggle" class="toggle" />
+      </div>
+      <div class="row">
+        <span class="label">Da bat</span>
+        <span id="capturedCount" class="value">0</span>
+      </div>
+      <div id="verdict" class="verdict unknown">Chua co du lieu</div>
+      <p id="verdictHint" class="hint">Bat cong tac, bam "Tao video" tren Muse mot lan, roi quay lai day.</p>
+      <div class="btn-row">
+        <button id="btnExportSafe">Export da che</button>
+        <button id="btnExportRaw">Export day du</button>
+      </div>
+      <button id="btnClear" class="ghost">Xoa du lieu da bat</button>
+    </section>
+
+    <footer>
+      <button id="btnGrantAll" class="ghost">Cho phep bat moi domain</button>
+      <p id="status" class="status"></p>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

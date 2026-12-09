@@ -1,0 +1,132 @@
+body {
+  background:
+    radial-gradient(1100px 420px at 0% -8%, #efe5ff 0%, transparent 60%),
+    radial-gradient(900px 380px at 100% -12%, #fde4f1 0%, transparent 55%),
+    #f8f6fc;
+  background-attachment: fixed;
+}
+
+/* Header tím đậm → mận: nhận ra ngay là Muse, khác thanh xám của Dola. */
+.muse-header {
+  background: linear-gradient(100deg, #1d0b3b 0%, #3a1670 55%, #6a1b5c 100%);
+  color: white;
+  border: 0;
+  box-shadow: 0 2px 14px rgba(58, 22, 112, 0.28);
+}
+
+.brand-word {
+  background: linear-gradient(90deg, #ffffff 0%, #f5d0fe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.2px;
+}
+
+.muse-tabs {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--mantine-color-muse-1);
+  backdrop-filter: blur(6px);
+}
+
+.muse-tabs .mantine-Tabs-tab[data-active] {
+  background: linear-gradient(90deg, var(--mantine-color-muse-6) 0%, #c026d3 100%);
+  box-shadow: 0 2px 8px rgba(129, 82, 236, 0.35);
+}
+
+.muse-tabs .mantine-Tabs-tab:not([data-active]):hover {
+  background: var(--mantine-color-muse-0);
+}
+
+.log-view {
+  background: #1a1030;
+  color: #e9d5ff;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  border-radius: 8px;
+  padding: 8px 10px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.thumb-cell {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #e2e8f0;
+  display: block;
+}
+
+.ref-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  max-width: 280px;
+}
+
+.ref-chip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 2px;
+  border-radius: 6px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ref-chip img {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.asset-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--mantine-color-muse-1);
+}
+
+.asset-tile img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  background: #e2e8f0;
+}
+
+.asset-tile.picked {
+  outline: 3px solid var(--mantine-primary-color-6);
+}
+
+.asset-tile.taken {
+  opacity: 0.45;
+}
+
+.prompt-line {
+  border-left: 3px solid var(--mantine-color-muse-2);
+  padding-left: 8px;
+}
+
+.table-scroll {
+  overflow: auto;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.asset-tile .tile-line {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+}

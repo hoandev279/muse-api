@@ -1,0 +1,115 @@
+# Copy thành config.toml rồi chỉnh. File config.toml thật đừng commit.
+
+base_url = "https://muse.ai"
+
+[paths]
+sessions_dir = "sessions"   # nơi chứa file export từ extension (.json hoặc .zip)
+output_dir = "output"       # nơi lưu video tải về
+
+[quota]
+# Số video tối đa mỗi account mỗi ngày (giới hạn do app tự đặt). Chỉnh được ngay trong UI.
+# Account được xoay vòng: luôn ưu tiên account dùng ít nhất, nên quota rải đều cả pool.
+# CHƯA BIẾT hạn mức thật của Muse/ngày — Muse báo hết lượt thì account tạm nghỉ tới ngày sau.
+per_day = 10
+# Giờ reset quota theo múi giờ bên dưới.
+reset_hour = 0
+timezone = "Asia/Ho_Chi_Minh"
+
+[network]
+# Proxy dùng chung cho mọi request. Để trống nếu đi thẳng.
+# Hữu ích khi cần egress cố định, hoặc trỏ vào mitmproxy để xem request lúc debug.
+# proxy = "http://127.0.0.1:8080"
+timeout = 30.0
+verify_tls = true
+
+[client]
+# "real": CloakBrowser chạy ẩn, nhắn yêu cầu vào chat Muse như người dùng, không hiện cửa sổ.
+# "browser": chế độ quan sát/debug; "demo": không gọi mạng và không trừ quota thật.
+mode = "real"
+# Chỉ có tác dụng với mode="browser"; mode="real" luôn chạy ẩn.
+headless = true
+# Bật chuyển động chuột, bàn phím và cuộn tự nhiên của CloakBrowser.
+humanize = true
+# Tự khớp timezone/locale với IP thoát; nếu có proxy thì dùng IP của proxy.
+geoip = true
+
+[runner]
+concurrency = 4        # tổng số job chạy song song
+# Số job chạy cùng lúc trên MỘT account (mỗi job một tab, máy ảo Muse làm song song).
+# Job rải sang account rảnh trước; muốn chạy đủ thì concurrency >= số account × per_account.
+per_account = 1
+poll_interval = 5.0    # giây giữa 2 lần đọc đoạn chat
+# Bỏ cuộc sau ngần này giây. Video 5s mất ~1–3 phút; clip 30–60s Muse tạo nhiều đoạn
+# rồi ghép nên lâu hơn nhiều. Mỗi lần app nhắn thúc, hạn chờ được tính lại từ đầu.
+poll_timeout = 1800.0
+max_retries = 2
+
+[session_api]
+# Lấy session (cookie + proxy + user-agent) từ API mỗi lần nạp account, thay cho
+# việc export file tay. Session lấy về được lưu vào sessions_dir. Để trống url = tắt.
+# url = "http://localhost:8090/api/muse/sessions/next"
+# api_key = "..."   # hoặc đặt biến môi trường MUSE_SESSION_API_KEY
+count = 1           # số lần gọi mỗi lần nạp (endpoint "next" có thể trả account khác nhau)
+timeout = 15.0
+# App đang mở thì cứ ngần này phút lại tự nạp lại từ API (5–1440, 0 = tắt).
+# Đến hạn mà đang chạy job thì đợi batch xong mới nạp, không đụng job đang chạy.
+refresh_minutes = 60
+
+[api]
+# HTTP API cho chương trình khác gửi prompt (tài liệu: http://127.0.0.1:8332/docs).
+# Cổng riêng, khác cổng giao diện 8331; mọi request đều phải có header X-API-Key.
+enabled = false
+host = "127.0.0.1"  # "0.0.0.0" để máy khác trong mạng gọi được
+port = 8332
+# api_key = "..."   # ít nhất 16 ký tự, hoặc đặt biến môi trường MUSE_API_KEY
+# Public ra Internet: thêm hostname vào tunnel Cloudflare có sẵn trên máy
+# (ingress chỉ trỏ /api/*, /docs, /openapi.json về cổng trên), rồi ghi địa chỉ ở đây.
+# public_url = "https://muse-api.example.com"
+
+[database]
+# Nơi cất session, lượt dùng/trạng thái account và lịch sử job:
+#   files     = session là file JSON trong sessions_dir, lượt dùng + lịch sử là SQLite.
+#   sqlserver = tất cả trong SQL Server. Lần đầu mở sẽ tự tạo database + bảng và
+#               chép dữ liệu bản file sang; file cũ giữ nguyên làm bản sao lưu.
+backend = "files"
+server = '.\SQLEXPRESS'        # nháy đơn: dấu \ giữ nguyên
+database = "MuseVideo"
+# driver = "ODBC Driver 18 for SQL Server"   # để trống: tự chọn 18 rồi 17
+trusted_connection = true      # đăng nhập bằng tài khoản Windows, không cần mật khẩu
+# username = "sa"              # khi trusted_connection = false
+# password = "..."             # hoặc biến môi trường MUSE_DB_PASSWORD
+trust_server_certificate = true
+# Mã hoá cookie + proxy bằng Windows DPAPI: chỉ tài khoản Windows đã lưu mới đọc được.
+encrypt_sessions = true
+
+[ui]
+# Giao diện luôn phải đăng nhập (cả trên máy này). Lần đầu mở http://127.0.0.1:8331
+# sẽ hiện trang tạo tài khoản quản trị; thêm người khác trong tab Cấu hình.
+# public_url = "https://muse-app.example.com"
+
+[muse]
+# Câu nhắn gửi agent Muse cho mỗi job (Muse không có form: thời lượng + tỉ lệ đi bằng chữ).
+# Dùng được {prompt} {duration} {ratio}; bắt buộc có {prompt}.
+video_template = "Tạo 1 video dài {duration} giây, tỉ lệ khung hình {ratio}. Nội dung: {prompt}. Làm luôn, không cần hỏi lại, xong gửi file video ngay trong chat."
+image_template = "Tạo 1 ảnh tỉ lệ khung hình {ratio}. Nội dung: {prompt}. Làm luôn, không cần hỏi lại, xong gửi ảnh ngay trong chat."
+# Muse trả lời mà chưa gửi file (hỏi lại / đưa phương án) thì nhắn thúc tối đa ngần này lần.
+max_nudges = 2
+# Job có ảnh tham chiếu: câu mở đầu báo agent dùng ảnh đính kèm ({count} = số ảnh; "" = tắt).
+reference_hint = "Dùng {count} ảnh đính kèm làm ảnh tham chiếu: giữ đúng nhân vật, vật thể và bối cảnh trong ảnh."
+# Cách nói chuyện với Muse:
+#   gateway = gửi/theo dõi/tải bằng RPC nội bộ của trang muse.ai (chat.stream, chat.history,
+#             fs.raw): không gõ/bấm, không đọc giao diện. Trang không có gateway thì tự
+#             quay về giao diện chat.
+#   dom     = luôn lái giao diện chat như cũ (mở /thread/new, dán, bấm Gửi, bấm nút tải).
+transport = "gateway"
+
+[telegram]
+# Nhắn Telegram khi Muse có vẻ đổi giao diện: một máy có nhiều lượt chạy job liên
+# tiếp hỏng vì không thấy/không bấm được phần tử trên trang Muse (ô soạn tin, tin
+# nhắn, nút tải...). Lỗi mạng, hết lượt, agent từ chối... không tính; một job xong
+# trọn đưa bộ đếm của máy đó về 0. Thiếu bot_token hoặc chat_id = tắt.
+# Cấu hình ngay ở tab Cấu hình -> "Báo lỗi qua Telegram" (có nút Tìm chat / Gửi tin thử).
+# bot_token = "123456:ABC..."   # tạo bot ở @BotFather, hoặc biến môi trường MUSE_TELEGRAM_BOT_TOKEN
+# chat_id = "123456789"         # nhắn bot 1 tin rồi chạy: python scripts/telegram_test.py
+ui_error_streak = 5   # số lượt lỗi liên tiếp trên một máy thì báo
+repeat_minutes = 30   # còn lỗi thì nhắc lại sau ngần này phút

@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Session Exporter",
+  "version": "1.2.0",
+  "description": "Xuat cookie + localStorage cua Muse theo tung account, va phan tich co che auth cua request tao video.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "cookies",
+    "storage",
+    "webRequest",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.muse.ai/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Muse Session Exporter"
+  }
+}
